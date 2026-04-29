@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RAG App</title>
+
+    <!-- Tailwind + DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="/static/logo.png" />
+
+    <style>
+      body {
+        background: #020617;
+      }
+
+      .chat-bubble {
+        border-radius: 14px !important;
+        padding: 12px 14px !important;
+        font-size: 14px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #1f2937;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body class="text-gray-200">
+    <div class="flex h-screen">
+      <!-- Sidebar -->
+      <div
+        id="sidebar"
+        class="w-80 bg-[#010409] border-r border-gray-800 p-4 transition-all duration-300"
+      >
+        <button onclick="toggleSidebar()" class="btn btn-sm btn-ghost mb-4">
+          ☰
+        </button>
+
+        <div id="sidebarContent">
+          <h2 class="text-lg font-bold mb-4">Control Panel</h2>
+
+          <!-- Upload -->
+          <div class="mb-5 bg-[#020617] p-3 rounded-lg border border-gray-800">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="upload"></i>
+              <span>Upload</span>
+            </div>
+
+            <input
+              type="file"
+              id="fileInput"
+              class="file-input file-input-bordered w-full mb-2 bg-[#010409]"
+            />
+
+            <label
+              class="flex items-center gap-2 mb-2 text-sm text-gray-300 cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                id="resetDir"
+                class="checkbox checkbox-sm checkbox-primary"
+              />
+
+              <span>New Project</span>
+            </label>
+            <button onclick="uploadFile()" class="btn btn-primary w-full">
+              Upload
+            </button>
+
+            <div id="uploadStatus" class="text-xs mt-2 text-gray-400"></div>
+          </div>
+
+          <!-- Process -->
+          <div class="bg-[#020617] p-3 rounded-lg border border-gray-800">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="cpu"></i>
+              <span>Process</span>
+            </div>
+
+            <input
+              id="chunkSize"
+              class="input input-bordered w-full mb-2 bg-[#010409]"
+              placeholder="Chunk Size"
+            />
+
+            <input
+              id="chunkOverlap"
+              class="input input-bordered w-full mb-2 bg-[#010409]"
+              placeholder="Overlap"
+            />
+
+            <button onclick="processDocs()" class="btn btn-success w-full">
+              Run
+            </button>
+
+            <div id="processStatus" class="text-xs mt-2 text-gray-400"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div class="flex flex-col flex-1 items-center">
+        <!-- Messages -->
+        <div
+          id="messages"
+          class="w-full max-w-3xl flex-1 overflow-y-auto p-6 space-y-3"
+        ></div>
+
+        <!-- Input -->
+        <div class="w-full max-w-3xl p-4">
+          <div
+            class="flex gap-2 bg-[#010409] border border-gray-800 rounded-xl p-2"
+          >
+            <input
+              id="question"
+              class="flex-1 bg-transparent outline-none text-white px-2"
+              placeholder="Ask something..."
+            />
+
+            <button
+              onclick="ask()"
+              class="btn btn-primary btn-sm flex items-center gap-1"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
