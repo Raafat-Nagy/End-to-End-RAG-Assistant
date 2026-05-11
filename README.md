@@ -10,6 +10,14 @@ A lightweight frontend interface is included for interacting with the system.
 
 ---
 
+## Demo Video
+
+Watch the full demonstration on YouTube:
+
+[![Watch the video](https://img.youtube.com/vi/BU5qdgPPQN0/hqdefault.jpg)](https://youtu.be/BU5qdgPPQN0)
+
+---
+
 ## Key Features
 
 - PDF document upload and management
